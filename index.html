@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Krupavartha Ministries - Sharing God's Love and Word">
+    <title>KRUPAVARTHA MINISTRIES</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo-area">
+        <img src="logo.png" alt="Krupavartha Ministries Logo">
+        <div>
+            <h1>KRUPAVARTHA MINISTRIES</h1>
+            <p>Sharing God's Love and Word</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="ministries.html">MINISTRIES</a>
+        <a href="branches.html">BRANCHES</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="contact.html">CONTACT</a>
+    </nav>
+</header>
+
+<!-- HERO SLIDESHOW -->
+<section class="hero" id="home">
+
+    <div class="hero-slides">
+
+        <div class="hero-slide active">
+            <img src="hero-bg.jpg" alt="Krupavartha Ministries">
+        </div>
+
+        <div class="hero-slide">
+            <img src="logo2.png" alt="Krupavartha Ministries second image">
+        </div>
+
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <button class="hero-arrow hero-prev"
+            onclick="changeHeroSlide(-1)"
+            aria-label="Previous slide">
+        &#10094;
+    </button>
+
+    <button class="hero-arrow hero-next"
+            onclick="changeHeroSlide(1)"
+            aria-label="Next slide">
+        &#10095;
+    </button>
+
+    <div class="hero-content">
+
+        <div class="hero-kicker">WELCOME TO</div>
+
+        <h1>
+            KRUPAVARTHA
+            <span>MINISTRIES</span>
+        </h1>
+
+        <p>
+            Raising disciples for Christ through worship,
+            prayer, and the teaching of God's Word —
+            growing together as one loving family in the Lord.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn btn-gold" href="youtube.html">
+                Join Us Sunday →
+            </a>
+
+            <a class="btn btn-light" href="about.html">
+                Discover More
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-dots">
+        <button class="hero-dot active"
+                onclick="showHeroSlide(0)"
+                aria-label="Show first slide"></button>
+
+        <button class="hero-dot"
+                onclick="showHeroSlide(1)"
+                aria-label="Show second slide"></button>
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+    <h2>WELCOME TO KRUPAVARTHA MINISTRIES</h2>
+
+    <p>
+        KRUPAVARTHA MINISTRIES is dedicated to sharing
+        the Gospel of Jesus Christ, spreading God's love
+        and bringing hope to people through prayer,
+        worship and the Word of God.
+    </p>
+
+    <h3>Pastor Gullapalli Varaprasad</h3>
+
+</section>
+
+<!-- MINISTRIES SECTION -->
+
+
+<!-- YOUTUBE VIDEOS SECTION -->
+<section class="youtube-section" id="youtube">
+
+    <h2>WATCH OUR LATEST VIDEOS</h2>
+
+    
+
+    <div class="video-grid">
+
+        <div class="video-card">
+            <img src="https://img.youtube.com/vi/CbpNIbeSLPI/hqdefault.jpg"
+                 alt="Semi Christmas Celebration">
+            <p>🎄 SEMI CHRISTMAS CELEBRATION - DEVI NAGAR | KRUPAVARTHA MINISTRIES</p>
+            <a class="watch-btn" href="https://www.youtube.com/watch?v=CbpNIbeSLPI"
+               target="_blank" rel="noopener">▶ Watch Sermon</a>
+        </div>
+
+        <div class="video-card">
+            <img src="https://img.youtube.com/vi/b4oQxAwBpr4/hqdefault.jpg"
+                 alt="Semi Christmas Prasadampadu">
+            <p>🎄 SEMI CHRISTMAS CELEBRATION - PRASADAMPADU | KRUPAVARTHA MINISTRIES</p>
+            <a class="watch-btn" href="https://youtu.be/b4oQxAwBpr4?si=qbERAucxdfGjDews"
+               target="_blank" rel="noopener">▶ Watch Sermon</a>
+        </div>
+
+        <div class="video-card">
+            <img src="https://img.youtube.com/vi/M7Z-doGtGSI/hqdefault.jpg"
+                 alt="Holy Communion Worship">
+            <p>HOLY COMMUNION WORSHIP 🙌 ||13/12/26|| KRUPAVARTHA MINISTRIES</p>
+            <a class="watch-btn" href="https://www.youtube.com/live/M7Z-doGtGSI?si=d5XAKvuSqidtNCW4"
+               target="_blank" rel="noopener">▶ Watch Sermon</a>
+        </div>
+
+    </div>
+
+    <a href="Sermons.html" class="sermons-btn">WATCH MORE</a>
+
+</section>
+
+<!-- SOCIAL MEDIA -->
+<section class="youtube-section" id="social-links">
+
+    <a href="https://www.youtube.com/@krupavarthaministries6236"
+       target="_blank" rel="noopener">
+        ▶ VISIT OUR YOUTUBE CHANNEL
+    </a>
+
+    <a class="social-btn"
+       href="https://www.instagram.com/krupavarthaministries"
+       target="_blank" rel="noopener">
+        ◎ FOLLOW US ON INSTAGRAM
+    </a>
+
+    <a class="social-btn"
+       href="https://www.facebook.com/share/1EK7KnzSS3/"
+       target="_blank" rel="noopener">
+        f FOLLOW US ON FACEBOOK
+    </a>
+
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+
+    <h2>OUR CHURCH GALLERY</h2>
+    <p>Beautiful Moments of KRUPAVARTHA MINISTRIES</p>
+
+    <div class="gallery-carousel">
+
+        <button class="carousel-arrow left"
+                onclick="scrollGallery(-1)"
+                aria-label="Previous photos">
+            &#10094;
+        </button>
+
+        <div class="gallery-grid" id="galleryTrack">
+            <img src="gallery1.jpg" alt="Church Worship">
+            <img src="gallery2.jpg" alt="Church Event">
+            <img src="gallery3.jpg" alt="Prayer Meeting">
+            <img src="gallery4.jpg" alt="Church Celebration">
+        </div>
+
+        <button class="carousel-arrow right"
+                onclick="scrollGallery(1)"
+                aria-label="Next photos">
+            &#10095;
+        </button>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+
+    <h2>KRUPAVARTHA MINISTRIES</h2>
+
+    <p>Sharing God's Love and Spreading His Word</p>
+
+    <p>© 2026 KRUPAVARTHA MINISTRIES. All Rights Reserved.</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+    // HERO SLIDESHOW
+    let currentHeroSlide = 0;
+    let heroTimer;
+
+    const heroSlides = document.querySelectorAll(".hero-slide");
+    const heroDots = document.querySelectorAll(".hero-dot");
+
+    function showHeroSlide(index) {
+
+        heroSlides[currentHeroSlide].classList.remove("active");
+        heroDots[currentHeroSlide].classList.remove("active");
+
+        currentHeroSlide = (index + heroSlides.length) % heroSlides.length;
+
+        heroSlides[currentHeroSlide].classList.add("active");
+        heroDots[currentHeroSlide].classList.add("active");
+    }
+
+    function changeHeroSlide(direction) {
+        showHeroSlide(currentHeroSlide + direction);
+        restartHeroTimer();
+    }
+
+    function restartHeroTimer() {
+        clearInterval(heroTimer);
+
+        heroTimer = setInterval(function () {
+            showHeroSlide(currentHeroSlide + 1);
+        }, 5000);
+    }
+
+    heroDots.forEach(dot => {
+        dot.addEventListener("click", restartHeroTimer);
+    });
+
+    restartHeroTimer();
+
+
+    // GALLERY CAROUSEL
+    function scrollGallery(direction) {
+
+        const gallery = document.getElementById("galleryTrack");
+
+        gallery.scrollBy({
+            left: direction * 320,
+            behavior: "smooth"
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

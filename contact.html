@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Krupavartha Ministries by phone, WhatsApp, email, or message form.">
+    <title>Contact - Krupavartha Ministries</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="logo.png" alt="Krupavartha Ministries Logo">
+        <div>
+            <h1>KRUPAVARTHA MINISTRIES</h1>
+            <p>Sharing God's Love and Word</p>
+        </div>
+    </div>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="ministries.html">MINISTRIES</a>
+        <a href="branches.html">BRANCHES</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="contact.html" aria-current="page">CONTACT</a>
+    </nav>
+</header>
+
+<main class="contact-section">
+    <div class="contact-intro">
+        <h2>GET IN TOUCH</h2>
+        <p>We'd love to hear from you. Reach out with a question, prayer request, or message.</p>
+    </div>
+
+    <div class="contact-layout">
+        <section class="contact-details" aria-labelledby="contact-details-heading">
+            <h3 id="contact-details-heading">Contact Details</h3>
+
+            <div class="contact-item">
+                <h4>Phone</h4>
+                <a href="tel:+919948712114">+91 9948712114</a>
+            </div>
+
+            <div class="contact-item">
+                <h4>WhatsApp</h4>
+                <a href="https://wa.me/919948712114" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a>
+            </div>
+
+            <div class="contact-item">
+                <h4>Email</h4>
+                <a href="mailto:krupavarthaministries@gmail.com">krupavarthaministries@gmail.com</a>
+            </div>
+
+            <div class="contact-item">
+                <h4>Location</h4>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=YSR+Colony" target="_blank" rel="noopener noreferrer">YSR Colony · View on Maps</a>
+            </div>
+        </section>
+
+        <form id="contact-form" class="contact-form">
+            <h3>Send Us a Message</h3>
+
+            <label for="contact-name">
+                Your name
+                <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            </label>
+
+            <label for="contact-email">
+                Email address
+                <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+
+            <label for="contact-phone">
+                Phone number (optional)
+                <input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+            </label>
+
+            <label for="contact-message">
+                Your message
+                <textarea id="contact-message" name="message" rows="5" maxlength="1000" required></textarea>
+            </label>
+
+            <button type="submit">Send Message</button>
+            <p class="contact-form-note">Your message and contact details will be sent to our team through EmailJS.</p>
+            <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+        </form>
+    </div>
+</main>
+
+<footer id="contact">
+    <h2>KRUPAVARTHA MINISTRIES</h2>
+    <p>Sharing God's Love and Spreading His Word</p>
+    <p>© 2026 KRUPAVARTHA MINISTRIES. All Rights Reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+    const contactForm = document.getElementById("contact-form");
+    const contactFormStatus = document.getElementById("contact-form-status");
+    const contactFormButton = contactForm.querySelector('button[type="submit"]');
+
+    if (typeof emailjs !== "undefined") {
+        emailjs.init({ publicKey: "4j7sQXaDjkPqYwmmB" });
+    }
+
+    contactForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (typeof emailjs === "undefined") {
+            contactFormStatus.textContent = "The email service did not load. Please check your connection and try again.";
+            contactFormStatus.dataset.state = "error";
+            return;
+        }
+
+        contactFormButton.disabled = true;
+        contactFormButton.textContent = "Sending...";
+        contactFormStatus.textContent = "";
+        contactFormStatus.removeAttribute("data-state");
+
+        try {
+            const name = document.getElementById("contact-name").value.trim();
+            const email = document.getElementById("contact-email").value.trim();
+            const phone = document.getElementById("contact-phone").value.trim() || "Not provided";
+            const message = document.getElementById("contact-message").value.trim();
+            await emailjs.send("service_u5wne1y", "template_bphma5q", {
+                to_email: "krupavarthaministries@gmail.com",
+                subject: "New website message | Krupavartha Ministries",
+                name,
+                from_name: name,
+                from_email: email,
+                reply_to: email,
+                phone,
+                message
+            });
+
+            contactFormStatus.textContent = "Your message has been sent to our team.";
+            contactFormStatus.dataset.state = "success";
+            contactForm.reset();
+        } catch (error) {
+            console.error("EmailJS send failed.", error);
+            const errorText = error && typeof error.text === "string" ? error.text.toLowerCase() : "";
+            contactFormStatus.textContent = errorText.includes("recipient") && errorText.includes("empty")
+                ? "The EmailJS template has no recipient. Set its To Email field to {{to_email}}."
+                : "We couldn't send your message. Please try again or email us directly.";
+            contactFormStatus.dataset.state = "error";
+        } finally {
+            contactFormButton.disabled = false;
+            contactFormButton.textContent = "Send Message";
+        }
+    });
+</script>
+
+</body>
+</html>
