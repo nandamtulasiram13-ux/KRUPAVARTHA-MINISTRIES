@@ -645,7 +645,7 @@ nav a:hover {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
-    background: #1a5adc;
+    background: #dc1a5b;
 }
 
 .video-card {
@@ -1174,4 +1174,17 @@ footer p {
         font-size: 15px;
         padding: 16px 12px;
     }
+}
+#gallery {
+    padding-bottom: 10px !important;
+    margin-bottom: 0 !important;
+}
+
+#gallery h2 {
+    margin-bottom: 15px !important;
+}
+
+#social-links {
+    padding-top: 10px !important;
+    margin-top: 0 !important;
 }
